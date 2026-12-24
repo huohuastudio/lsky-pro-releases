@@ -1,0 +1,99 @@
+name: Bug 反馈
+description: 报告 Lsky Pro+ 3.x 的 Bug 或异常行为
+labels: ["bug"]
+body:
+  - type: textarea
+    id: version
+    attributes:
+      label: 版本信息
+      description: 在「系统设置 › 关于」中查看，填写版本、平台、数据库和部署方式
+      placeholder: |
+        版本：3.0.0
+        平台：linux-amd64
+        数据库：SQLite
+        部署方式：Docker
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: 安装方式
+      options:
+        - 直接运行程序（systemd 等进程管理）
+        - Docker 或 Docker Compose
+        - 宝塔面板
+        - 1Panel
+        - 其他（请在补充信息中说明）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: 出现问题的位置
+      options:
+        - 控制台：登录后使用的页面
+        - 管理后台
+        - 公开页面：分享页、图片广场、用户主页
+        - 上传客户端或 API
+        - 安装、升级
+        - 从旧版导入
+        - 其他（请在补充信息中说明）
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简要描述遇到的问题
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按顺序列出能复现问题的操作步骤
+      placeholder: |
+        1. 打开「xxx」页面
+        2. 点击「xxx」按钮
+        3. 出现错误
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望的结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际的结果
+      description: 实际出现的结果、错误提示的原文
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器（选填）
+      description: 网页上的问题请填写
+      placeholder: "如 Chrome 142、Safari 26、Edge 142"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图（选填）
+      description: 程序日志默认输出到标准错误，由 systemd、Docker 等收集，例如 `docker logs <容器名>`。粘贴前请删除密钥、密码和授权码。不便公开的内容请发邮件到 support@huohuastudio.com，并在这里注明
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息（选填）
